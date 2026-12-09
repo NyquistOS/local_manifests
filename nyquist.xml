@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- NyquistOS: ZAQE P30 (MT6765 digital audio player) on top of LineageOS 24.0 -->
+  <remote name="nyquist" fetch="https://github.com/NyquistOS" revision="refs/heads/nyquist-24.0" />
+
+  <!-- Device -->
+  <project path="device/zaqe/p30" name="android_device_zaqe_p30" remote="nyquist" />
+  <project path="device/zaqe/p30-kernel" name="android_device_zaqe_p30-kernel" remote="nyquist" clone-depth="1" />
+  <project path="vendor/zaqe/p30" name="proprietary_vendor_zaqe_p30" remote="nyquist" />
+
+  <!-- Kernel sources the prebuilt in device/zaqe/p30-kernel is built from -->
+  <project path="kernel/zaqe/mt6765" name="android_kernel_zaqe_mt6765" remote="nyquist" />
+  <project path="kernel/zaqe/mt6765-modules" name="android_kernel_zaqe_mt6765-modules" remote="nyquist" />
+  <project path="kernel/zaqe/mt6765-ext-modules" name="android_kernel_zaqe_mt6765-ext-modules" remote="nyquist" />
+
+  <!-- LineageOS open-source MediaTek support (bootctrl, USB, gadget, memtrack, thermal, sepolicy) -->
+  <project path="hardware/mediatek" name="LineageOS/android_hardware_mediatek" remote="github" revision="lineage-24.0" />
+  <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="github" revision="lineage-24.0" />
+
+  <!--
+    Forks of LineageOS projects carrying P30-only patches go here, e.g.:
+    <remove-project name="LineageOS/android_frameworks_base" />
+    <project path="frameworks/base" name="android_frameworks_base" remote="nyquist" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  -->
+</manifest>
