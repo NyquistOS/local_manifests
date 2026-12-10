@@ -23,11 +23,10 @@
   <project path="hardware/mediatek" name="LineageOS/android_hardware_mediatek" remote="github" revision="lineage-24.0" />
   <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="github" revision="lineage-24.0" />
 
-  <!--
-    Forks of LineageOS projects carrying P30-only patches go here, e.g.:
-    <remove-project name="LineageOS/android_frameworks_base" />
-    <project path="frameworks/base" name="android_frameworks_base" remote="nyquist" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
-  -->
+  <!-- Media: DSD rates in the Java codec capabilities and the DSF/DSDIFF
+       file extensions (frameworks/base) -->
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="nyquist" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
 
   <!-- Audio: effect libraries visible to device APEXes (both), bit-perfect
        mixer attributes for HAL-declared bit-perfect devices (frameworks/av) -->
