@@ -35,4 +35,9 @@
   <project path="frameworks/av" name="android_frameworks_av" remote="nyquist" groups="pdk,sysui-studio" />
   <remove-project name="LineageOS/android_hardware_interfaces" />
   <project path="hardware/interfaces" name="android_hardware_interfaces" remote="nyquist" groups="pdk,sysui-studio" />
+
+  <!-- Media: Codec2 V4L2 components with a stateless (request API) backend
+       for the MT6765 video decoder -->
+  <remove-project name="LineageOS/android_external_v4l2_codec2" />
+  <project path="external/v4l2_codec2" name="android_external_v4l2_codec2" remote="nyquist" groups="pdk" />
 </manifest>
