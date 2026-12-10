@@ -28,4 +28,11 @@
     <remove-project name="LineageOS/android_frameworks_base" />
     <project path="frameworks/base" name="android_frameworks_base" remote="nyquist" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   -->
+
+  <!-- Audio: effect libraries visible to device APEXes (both), bit-perfect
+       mixer attributes for HAL-declared bit-perfect devices (frameworks/av) -->
+  <remove-project name="LineageOS/android_frameworks_av" />
+  <project path="frameworks/av" name="android_frameworks_av" remote="nyquist" groups="pdk,sysui-studio" />
+  <remove-project name="LineageOS/android_hardware_interfaces" />
+  <project path="hardware/interfaces" name="android_hardware_interfaces" remote="nyquist" groups="pdk,sysui-studio" />
 </manifest>
