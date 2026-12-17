@@ -42,4 +42,9 @@
        for the MT6765 video decoder -->
   <remove-project name="LineageOS/android_external_v4l2_codec2" />
   <project path="external/v4l2_codec2" name="android_external_v4l2_codec2" remote="nyquist" groups="pdk" />
+
+  <!-- A/B updates: no backuptool run for a source system that is not ext4
+       (the P30's is EROFS) -->
+  <remove-project name="LineageOS/android_system_update_engine" />
+  <project path="system/update_engine" name="android_system_update_engine" remote="nyquist" groups="pdk" />
 </manifest>
