@@ -49,7 +49,8 @@
   <!-- Trusty, the TEE that runs as the BL32 (an FF-A secure partition under
        TF-A): the MT6765 device and libraries, and the AOSP projects that
        need them (SMC access policy, KeyMint root of trust from the boot
-       firmware, hardware key, file-backed super block MAC) -->
+       firmware, hardware key, file-backed super block MAC, FF-A power
+       management messages) -->
   <project path="trusty/device/mediatek" name="trusty_device_mediatek" remote="nyquist" groups="trusty" />
   <project path="trusty/hardware/mediatek" name="trusty_hardware_mediatek" remote="nyquist" groups="trusty" />
   <remove-project name="trusty/lk/trusty" />
@@ -60,6 +61,8 @@
   <project path="trusty/user/app/sample" name="trusty_app_sample" remote="nyquist" groups="trusty,pdk" />
   <remove-project name="trusty/app/storage" />
   <project path="trusty/user/app/storage" name="trusty_app_storage" remote="nyquist" groups="trusty,pdk" />
+  <remove-project name="LineageOS/android_trusty_user_base" />
+  <project path="trusty/user/base" name="android_trusty_user_base" remote="nyquist" groups="trusty,pdk" />
   <remove-project name="trusty/vendor/google/aosp" />
   <project path="trusty/vendor/google/aosp" name="trusty_vendor_google_aosp" remote="nyquist" groups="trusty,pdk">
     <!-- Install lk_inc.mk into trusty root -->
