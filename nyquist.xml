@@ -5,16 +5,13 @@
 
   <!-- Device -->
   <project path="device/zaqe/p30" name="android_device_zaqe_p30" remote="nyquist" />
-  <project path="device/zaqe/p30-kernel" name="android_device_zaqe_p30-kernel" remote="nyquist" clone-depth="1" />
+  <!-- Prebuilt Android Common Kernel, built outside the Android tree from
+       NyquistOS/kernel_common and kernel_devices_zaqe_p30 (kernel_manifest) -->
+  <project path="device/zaqe/p30-kernel-ack" name="android_device_zaqe_p30-kernel-ack" remote="nyquist" clone-depth="1" />
   <project path="vendor/zaqe/p30" name="proprietary_vendor_zaqe_p30" remote="nyquist" />
 
   <!-- Apps -->
   <project path="packages/apps/NyquistAudio" name="android_packages_apps_NyquistAudio" remote="nyquist" />
-
-  <!-- Kernel sources the prebuilt in device/zaqe/p30-kernel is built from -->
-  <project path="kernel/zaqe/mt6765" name="android_kernel_zaqe_mt6765" remote="nyquist" />
-  <project path="kernel/zaqe/mt6765-modules" name="android_kernel_zaqe_mt6765-modules" remote="nyquist" />
-  <project path="kernel/zaqe/mt6765-ext-modules" name="android_kernel_zaqe_mt6765-ext-modules" remote="nyquist" />
 
   <!-- Bootloaders: TF-A (BL31, tee partition) and U-Boot (BL33, lk partition).
        Built outside the Android build; see their docs/plat/mt6765 and
@@ -22,8 +19,9 @@
   <project path="bootloader/zaqe/trusted-firmware-a" name="trusted-firmware-a" remote="nyquist" revision="refs/heads/zaqe-p30" />
   <project path="bootloader/zaqe/u-boot" name="u-boot" remote="nyquist" revision="refs/heads/zaqe-p30" />
 
-  <!-- LineageOS open-source MediaTek support (bootctrl, USB, gadget, memtrack, thermal, sepolicy) -->
-  <project path="hardware/mediatek" name="LineageOS/android_hardware_mediatek" remote="github" revision="lineage-24.0" />
+  <!-- LineageOS open-source MediaTek support (bootctrl, USB, gadget, memtrack,
+       thermal, sepolicy); the USB gadget HAL with fixes (hardware/mediatek) -->
+  <project path="hardware/mediatek" name="android_hardware_mediatek" remote="nyquist" />
   <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="github" revision="lineage-24.0" />
 
   <!-- Media: DSD rates in the Java codec capabilities and the DSF/DSDIFF
@@ -47,4 +45,24 @@
        (the P30's is EROFS) -->
   <remove-project name="LineageOS/android_system_update_engine" />
   <project path="system/update_engine" name="android_system_update_engine" remote="nyquist" groups="pdk" />
+
+  <!-- Trusty, the TEE that runs as the BL32 (an FF-A secure partition under
+       TF-A): the MT6765 device and libraries, and the AOSP projects that
+       need them (SMC access policy, KeyMint root of trust from the boot
+       firmware, hardware key, file-backed super block MAC) -->
+  <project path="trusty/device/mediatek" name="trusty_device_mediatek" remote="nyquist" groups="trusty" />
+  <project path="trusty/hardware/mediatek" name="trusty_hardware_mediatek" remote="nyquist" groups="trusty" />
+  <remove-project name="trusty/lk/trusty" />
+  <project path="trusty/kernel" name="trusty_lk_trusty" remote="nyquist" groups="trusty,pdk" />
+  <remove-project name="trusty/app/keymint" />
+  <project path="trusty/user/app/keymint" name="trusty_app_keymint" remote="nyquist" groups="trusty,pdk" />
+  <remove-project name="trusty/app/sample" />
+  <project path="trusty/user/app/sample" name="trusty_app_sample" remote="nyquist" groups="trusty,pdk" />
+  <remove-project name="trusty/app/storage" />
+  <project path="trusty/user/app/storage" name="trusty_app_storage" remote="nyquist" groups="trusty,pdk" />
+  <remove-project name="trusty/vendor/google/aosp" />
+  <project path="trusty/vendor/google/aosp" name="trusty_vendor_google_aosp" remote="nyquist" groups="trusty,pdk">
+    <!-- Install lk_inc.mk into trusty root -->
+    <copyfile src="lk_inc.mk" dest="lk_inc.mk" />
+  </project>
 </manifest>

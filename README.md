@@ -10,5 +10,10 @@ repo sync
 
 `repo sync` also checks out the bootloaders under `bootloader/zaqe/`:
 Trusted Firmware-A (BL31, `tee` partition) and U-Boot (BL33, `lk`
-partition). They are built on their own, not by `m`; the build steps
-are in each repo's MT6765 / ZAQE P30 documentation.
+partition), and Trusty, the TEE that runs as BL31's BL32, under `trusty/`.
+They are built on their own, not by `m`; the build steps are in each repo's
+MT6765 / ZAQE P30 documentation (Trusty: `trusty/device/mediatek`).
+`device/zaqe/p30/bootloader` holds the signed images Android ships.
+
+The kernel is a prebuilt, `device/zaqe/p30-kernel-ack`, built from
+`NyquistOS/kernel_manifest`; its README lists the commits.
