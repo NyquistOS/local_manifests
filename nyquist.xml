@@ -12,6 +12,9 @@
 
   <!-- Apps -->
   <project path="packages/apps/NyquistAudio" name="android_packages_apps_NyquistAudio" remote="nyquist" />
+  <!-- Effects off until the user turns them on (AudioFX) -->
+  <remove-project name="LineageOS/android_packages_apps_AudioFX" />
+  <project path="packages/apps/AudioFX" name="android_packages_apps_AudioFX" remote="nyquist" />
 
   <!-- Google apps: MindTheGapps for Android 17 (needs Git LFS) -->
   <remote name="mindthegapps" fetch="https://gitlab.com/MindTheGapps" />
