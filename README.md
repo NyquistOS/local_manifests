@@ -17,3 +17,7 @@ MT6765 / ZAQE P30 documentation (Trusty: `trusty/device/mediatek`).
 
 The kernel is a prebuilt, `device/zaqe/p30-kernel-ack`, built from
 `NyquistOS/kernel_manifest`; its README lists the commits.
+
+The Google apps come from [MindTheGapps](https://gitlab.com/MindTheGapps)
+(`vendor/gapps`), whose large files are in Git LFS: initialize the tree with
+`--git-lfs`, as above, or the build has pointers in place of the apps.
